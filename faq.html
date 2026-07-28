@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>FAQ | APG Monitoring System</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: Arial, sans-serif;
+    }
+
+    body {
+        min-height: 100vh;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        background: url('train-station.png') no-repeat center center fixed;
+        background-size: cover;
+        padding: 20px;
+    }
+
+    .faq-box {
+        background: white;
+        padding: 40px;
+        border-radius: 10px;
+        box-shadow: 0 5px 20px rgba(0,0,0,0.3);
+        width: 100%;
+        max-width: 700px;
+    }
+
+    h2 {
+        text-align: center;
+        margin-bottom: 30px;
+        color: #333;
+    }
+
+    .faq-item {
+        border-bottom: 1px solid #ddd;
+        padding: 15px 0;
+    }
+
+    .faq-question {
+        display: flex;
+        justify-content: space-between;
+        cursor: pointer;
+        font-weight: bold;
+        color: #4a90e2;
+        font-size: 16px;
+    }
+
+    .faq-answer {
+        max-height: 0;
+        overflow: hidden;
+        transition: max-height 0.3s ease;
+        font-size: 15px;
+        color: #555;
+        margin-top: 10px;
+        line-height: 1.6;
+    }
+
+    .faq-item.active .faq-answer {
+        max-height: 200px;
+    }
+
+    .faq-item.active .faq-question::after {
+        content: "−";
+        font-size: 20px;
+    }
+
+    .faq-question::after {
+        content: "+";
+        font-size: 20px;
+    }
+
+    .back {
+        text-align: center;
+        margin-top: 30px;
+    }
+
+    .back a {
+        color: #4a90e2;
+        text-decoration: none;
+        font-size: 14px;
+    }
+</style>
+</head>
+
+<body>
+
+<div class="faq-box">
+    <h2>Frequently Asked Questions (FAQ)</h2>
+
+    <div class="faq-item">
+        <div class="faq-question">What is the APG Monitoring System?</div>
+        <div class="faq-answer">
+            The APG Monitoring System is an automated platform gate monitoring solution designed to enhance passenger safety and operational efficiency at train stations.
+        </div>
+    </div>
+
+    <div class="faq-item">
+        <div class="faq-question">Who can access this system?</div>
+        <div class="faq-answer">
+            Only authorized personnel such as operators , engineers and administrators can access the system using valid login credentials.
+        </div>
+    </div>
+
+    <div class="faq-item">
+        <div class="faq-question">What should I do if I forget my password?</div>
+        <div class="faq-answer">
+            Click on the <b>Forgot Password</b> link on the login page. Enter your username and an OTP will be sent to your registered email.
+        </div>
+    </div>
+
+    <div class="faq-item">
+        <div class="faq-question">Why didn’t I receive the OTP email?</div>
+        <div class="faq-answer">
+            Please check your spam folder, ensure your registered email is correct, or wait for the OTP timer to expire before requesting a new one.
+        </div>
+    </div>
+
+    <div class="faq-item">
+        <div class="faq-question">How long is the OTP valid?</div>
+        <div class="faq-answer">
+            The OTP is valid for 5 minutes. After expiry, you must request a new OTP using the resend option.
+        </div>
+    </div>
+
+    <div class="faq-item">
+        <div class="faq-question">Can I change my personal details?</div>
+        <div class="faq-answer">
+            Yes. After logging in, go to <b>My Profile</b> where you can update personal details such as your full name and phone number.
+        </div>
+    </div>
+
+    <div class="faq-item">
+        <div class="faq-question">Who do I contact for technical support?</div>
+        <div class="faq-answer">
+            You can visit the <b>Contact Support</b> page to report issues or request technical assistance.
+        </div>
+    </div>
+
+    <div class="back">
+        <a href="login.php">Back to Login</a>
+    </div>
+</div>
+
+<script>
+    const faqItems = document.querySelectorAll('.faq-item');
+
+    faqItems.forEach(item => {
+        item.querySelector('.faq-question').addEventListener('click', () => {
+            item.classList.toggle('active');
+        });
+    });
+</script>
+
+</body>
+</html>
